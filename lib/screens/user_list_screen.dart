@@ -7,6 +7,7 @@ import '../theme/app_text_styles.dart';
 import '../widgets/user_list_card.dart';
 import '../widgets/user_search_field.dart';
 import '../widgets/user_state_views.dart';
+import 'user_details_screen.dart';
 
 class UserListScreen extends StatefulWidget {
   const UserListScreen({super.key});
@@ -32,7 +33,12 @@ class _UserListScreenState extends State<UserListScreen> {
     super.dispose();
   }
 
-  void _openDetails(UserModel user) {}
+  void _openDetails(UserModel user) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => UserDetailsScreen(user: user)),
+    );
+  }
 
   void _openAddUser() {}
 
