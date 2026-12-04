@@ -35,21 +35,25 @@ class UserListLoadingView extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Container(
-                            width: 150,
-                            height: 12,
-                            decoration: BoxDecoration(
-                              color: AppColors.skeleton,
-                              borderRadius: BorderRadius.circular(6),
+                          Padding(
+                            padding: const EdgeInsets.only(right: 72),
+                            child: Container(
+                              height: 12,
+                              decoration: BoxDecoration(
+                                color: AppColors.skeleton,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
                             ),
                           ),
                           const SizedBox(height: 8),
-                          Container(
-                            width: 210,
-                            height: 10,
-                            decoration: BoxDecoration(
-                              color: AppColors.skeleton,
-                              borderRadius: BorderRadius.circular(6),
+                          Padding(
+                            padding: const EdgeInsets.only(right: 24),
+                            child: Container(
+                              height: 10,
+                              decoration: BoxDecoration(
+                                color: AppColors.skeleton,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
                             ),
                           ),
                         ],
@@ -98,6 +102,7 @@ class UserListErrorView extends StatelessWidget {
           const SizedBox(height: 16),
           const Text(
             'Could not load users',
+            textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w600,
@@ -160,6 +165,7 @@ class UserListEmptyView extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             isSearching ? 'No users found' : 'No users available',
+            textAlign: TextAlign.center,
             style: const TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w600,

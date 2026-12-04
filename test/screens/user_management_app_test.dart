@@ -158,4 +158,52 @@ void main() {
     expect(find.text('New'), findsOneWidget);
     expect(find.text('User added successfully'), findsOneWidget);
   });
+
+  testWidgets('renders without overflow on narrow screens and large text scale',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final completer = Completer<http.Response>();
+    final client = MockClient((request) async {
+      if (request.method == 'GET') {
+        return completer.future;
+      }
+      return http.Response(
+        jsonEncode({
+          'id': 11,
+          'name': 'Alexandria Longname-Morgan',
+          'email': 'alexandria.longname@verylongdomain.example.com',
+          'phone': '98765 43210',
+        }),
+        201,
+      );
+    });
+
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(textScaler: TextScaler.linear(1.5)),
+        child: UserManagementApp(apiService: UserApiService(client: client)),
+      ),
+    );
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+
+    completer.complete(http.Response(jsonEncode(mockUsers), 200));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.text('Leanne Graham'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Add user'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
 }

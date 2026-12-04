@@ -21,12 +21,14 @@ class _AddUserScreenState extends State<AddUserScreen> {
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
+  final _isSubmitting = ValueNotifier<bool>(false);
 
   @override
   void dispose() {
     _nameController.dispose();
     _emailController.dispose();
     _phoneController.dispose();
+    _isSubmitting.dispose();
     super.dispose();
   }
 
@@ -37,11 +39,13 @@ class _AddUserScreenState extends State<AddUserScreen> {
       return;
     }
 
+    _isSubmitting.value = true;
     final success = await context.read<UserProvider>().createUser(
           name: _nameController.text,
           email: _emailController.text,
           phone: _phoneController.text,
         );
+    _isSubmitting.value = false;
 
     if (!mounted) return;
 
@@ -99,8 +103,8 @@ class _AddUserScreenState extends State<AddUserScreen> {
                   validator: Validators.validatePhone,
                 ),
                 const SizedBox(height: 24),
-                Selector<UserProvider, bool>(
-                  selector: (context, provider) => provider.isSubmitting,
+                ValueListenableBuilder<bool>(
+                  valueListenable: _isSubmitting,
                   builder: (context, isSubmitting, child) {
                     return PrimaryButton(
                       label: 'Add user',

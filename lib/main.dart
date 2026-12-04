@@ -17,9 +17,7 @@ class UserManagementApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => UserProvider(
-        apiService: apiService ?? UserApiService(),
-      ),
+      create: (_) => UserProvider(apiService: apiService ?? UserApiService()),
       child: MaterialApp(
         title: 'User Management',
         debugShowCheckedModeBanner: false,

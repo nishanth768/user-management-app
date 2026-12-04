@@ -10,14 +10,12 @@ class UserProvider extends ChangeNotifier {
   List<UserModel> _users = [];
   List<UserModel> _filteredUsers = [];
   bool _isLoading = false;
-  bool _isSubmitting = false;
   String? _errorMessage;
   String _searchQuery = '';
 
   List<UserModel> get users => _users;
   List<UserModel> get filteredUsers => _filteredUsers;
   bool get isLoading => _isLoading;
-  bool get isSubmitting => _isSubmitting;
   String? get errorMessage => _errorMessage;
   String get searchQuery => _searchQuery;
 
@@ -83,9 +81,6 @@ class UserProvider extends ChangeNotifier {
     required String email,
     required String phone,
   }) async {
-    _isSubmitting = true;
-    notifyListeners();
-
     try {
       var newUser = await apiService.addUser(
         name: name,
@@ -108,12 +103,9 @@ class UserProvider extends ChangeNotifier {
 
       _users.insert(0, newUser);
       _updateFilteredUsers();
-      _isSubmitting = false;
       notifyListeners();
       return true;
     } catch (e) {
-      _isSubmitting = false;
-      notifyListeners();
       return false;
     }
   }
