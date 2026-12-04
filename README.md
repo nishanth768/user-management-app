@@ -24,6 +24,11 @@ lib/
 └── main.dart     # Application entry point
 ```
 
+## Requirements
+
+- **Flutter SDK**: `>=3.44.6` (stable)
+- **Dart SDK**: `^3.12.2`
+
 ## Packages Used
 
 - `provider` (`^6.1.5+1`)
