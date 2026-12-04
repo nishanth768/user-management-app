@@ -4,9 +4,11 @@ import '../models/user_model.dart';
 import '../providers/user_provider.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
+import '../widgets/app_snackbar.dart';
 import '../widgets/user_list_card.dart';
 import '../widgets/user_search_field.dart';
 import '../widgets/user_state_views.dart';
+import 'add_user_screen.dart';
 import 'user_details_screen.dart';
 
 class UserListScreen extends StatefulWidget {
@@ -40,7 +42,18 @@ class _UserListScreenState extends State<UserListScreen> {
     );
   }
 
-  void _openAddUser() {}
+  Future<void> _openAddUser() async {
+    final added = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => const AddUserScreen()),
+    );
+
+    if (added == true && mounted) {
+      _searchController.clear();
+      context.read<UserProvider>().clearSearch();
+      AppSnackBar.showSuccess(context, 'User added successfully');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
