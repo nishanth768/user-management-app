@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const MainApp());
-}
+void main() => runApp(const UserManagementApp());
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class UserManagementApp extends StatelessWidget {
+  const UserManagementApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
+    return MaterialApp(
+      title: 'User Management',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: const Color(0xFF0F766E),
       ),
+      home: const Scaffold(body: Center(child: Text('Setup complete'))),
     );
   }
 }
